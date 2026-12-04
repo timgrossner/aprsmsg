@@ -1,0 +1,13 @@
+[project]
+name = "aprsmsg"
+version = "0.1.0"
+description = "CLI APRS messaging client over AGWPE"
+requires-python = ">=3.10"
+dependencies = ["pyham-pe>=1.1.2,<2"]
+
+[project.scripts]
+aprsmsg = "aprsmsg.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

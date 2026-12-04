@@ -1,0 +1,23 @@
+version = 1
+revision = 5
+requires-python = ">=3.10"
+
+[[package]]
+name = "aprsmsg"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "pyham-pe" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pyham-pe", specifier = ">=1.1.2,<2" }]
+
+[[package]]
+name = "pyham-pe"
+version = "1.1.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/e9/67e47ed801978f5203eb95e658dfba1fb205d8a361a929966d78a23bf8a1/pyham_pe-1.1.2.tar.gz", hash = "sha256:633433b153a03232b87c0729b8441db5654a8b4bd4a715dd9433339a433912f0", size = 35518, upload-time = "2025-07-20T22:53:15.174Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/08/9c/1e81543cb2717d80d3b368f0af65bc7b8c14d4431fa90d2d7073f4d5ba10/pyham_pe-1.1.2-py3-none-any.whl", hash = "sha256:27c0fbcfcc452b6e7bb2c81592a94e52613761cc85477eacc8f856575a68993b", size = 24994, upload-time = "2025-07-20T22:53:13.586Z" },
+]

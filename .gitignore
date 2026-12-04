@@ -1,0 +1,16 @@
+# Python environments and generated metadata
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build outputs
+build/
+dist/
+
+# Local configuration and state
+.env
+*.sqlite
+*.sqlite3
+*.db
+*.log
