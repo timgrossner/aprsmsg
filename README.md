@@ -23,25 +23,13 @@ Or pass `--callsign` and `--host` to each command. APRS transmits are real radio
 
 ## Commands
 
-Send a message (use optional digipeaters if needed):
+- `aprsmsg send DESTINATION MESSAGE [--via PATH]` sends one message and exits.
+- `aprsmsg watch` receives and auto-acknowledges addressed numbered messages.
+- `aprsmsg read` prints saved history without connecting.
 
-```sh
-aprsmsg send W1ABC "Hello from packet" --via WIDE1-1,WIDE2-1
-```
+Interactive mode is the default when you run `aprsmsg` with no subcommand. It opens a prompt similar to `ragrc`; use Tab to complete commands and recent station callsigns, and Up/Down for command history. Once `/to CALL` sets a recipient, plain text sends to that station. Use `/msg CALL MESSAGE` for a one-off send. `/reply MESSAGE` responds to the latest incoming station. `/messages [CALL]` lists saved traffic and `/read NUMBER` shows one entry. `/status`, `/commands` (or `/help`), and `/quit` are local commands; unknown slash commands are never transmitted. Prompt history is saved in `history.txt` beside the message database; override it with `--history`.
 
-Listen for APRS messages addressed to your callsign; message history is stored locally:
-
-```sh
-aprsmsg watch
-```
-
-Read saved messages without connecting to AGWPE:
-
-```sh
-aprsmsg read
-```
-
-Options include `--host`, `--tcp-port` (AGWPE TCP port, default 8000), `--radio-port` (AGWPE radio index, default 0), `--callsign`, and `--db`. Use these before the subcommand. `watch --once` exits after the first addressed message or matching ACK.
+Options include `--host`, `--tcp-port` (AGWPE TCP port, default 8000), `--radio-port` (AGWPE radio index, default 0), `--callsign`, `--db`, and `--history`. Use these before a subcommand. `watch --once` exits after the first addressed message or matching ACK.
 
 The SQLite database defaults to `$XDG_DATA_HOME/aprsmsg/messages.sqlite3` (or `~/.local/share/aprsmsg/messages.sqlite3`). The tool records the packets it submits and incoming messages, and displays ACK/reject status when received. It does not retry unacknowledged messages automatically.
 

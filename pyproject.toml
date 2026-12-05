@@ -3,7 +3,7 @@ name = "aprsmsg"
 version = "0.1.0"
 description = "CLI APRS messaging client over AGWPE"
 requires-python = ">=3.10"
-dependencies = ["pyham-pe>=1.1.2,<2"]
+dependencies = ["pyham-pe>=1.1.2,<2", "prompt-toolkit>=3.0.50,<4"]
 
 [project.scripts]
 aprsmsg = "aprsmsg.cli:main"

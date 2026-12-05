@@ -6,6 +6,27 @@ from aprsmsg.store import MessageStore
 
 
 class MessageStoreTests(unittest.TestCase):
+    def test_recent_stations_returns_unique_other_callsigns_most_recent_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = MessageStore(Path(tmp) / "messages.sqlite3")
+            store.save_received("W1ABC", "N0CALL", "one", "1", "raw1")
+            store.save_received("K0XYZ", "N0CALL", "two", "2", "raw2")
+            store.save_sent("N0CALL", "W1ABC", "three", "3", "raw3")
+            self.assertEqual(store.recent_stations(), ["W1ABC", "K0XYZ"])
+
+    def test_list_messages_can_filter_peer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = MessageStore(Path(tmp) / "messages.sqlite3")
+            store.save_received("W1ABC", "N0CALL", "one", None, "raw1")
+            store.save_received("K0XYZ", "N0CALL", "two", None, "raw2")
+            self.assertEqual(len(store.list_messages(peer="W1ABC")), 1)
+
+    def test_find_message_uses_local_display_number(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = MessageStore(Path(tmp) / "messages.sqlite3")
+            store.save_received("W1ABC", "N0CALL", "one", "7", "raw1")
+            self.assertEqual(store.find_message(1)["text"], "one")
+
     def test_saves_and_lists_received_messages_oldest_first(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = MessageStore(Path(tmp) / "messages.sqlite3")
